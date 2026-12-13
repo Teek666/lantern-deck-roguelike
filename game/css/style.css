@@ -228,3 +228,59 @@ h1.title{font-size:64px;letter-spacing:.5px;line-height:1.02;color:#ffe9b0;
   .battlefield{grid-template-columns:170px 1fr}.hand-row{grid-template-columns:104px 1fr 124px}
   :root{--cardw:118px;--cardh:168px}.card-art{font-size:34px}.combat-log{display:none}
 }
+
+/* phone portrait / touch: everything tappable, nothing off-screen */
+button,.card,.node,.enemy{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .card:hover{box-shadow:0 10px 22px rgba(0,0,0,.45)}
+  .btn:hover,.choice:hover{transform:none}
+}
+@media (max-width:640px){
+  #app{padding:10px 10px 16px}
+  h1.title{font-size:40px}
+  .subtitle{font-size:16px;letter-spacing:2px}
+  .tagline{font-size:15.5px}
+  .cover{gap:8px;padding:4px 2px}
+  .cover-art::before{width:270px;height:270px}
+  .cover .frog-svg{width:min(72vw,300px);height:auto}
+  .cover-btns .btn{flex:1 1 42%;padding:15px 10px}
+  .topbar{gap:8px;padding:8px 10px}
+  .topbar .brand{font-size:16px}
+  .stat{font-size:13.5px}
+  .iconbtn{padding:9px 12px}
+  .battlefield{grid-template-columns:36% 64%;padding:10px 8px 2px;gap:4px}
+  .hero-side .frog-svg{width:104px;height:auto}
+  .hero-name{font-size:14px}
+  .enemies{gap:10px;flex-wrap:wrap}
+  .enemy .enemy-svg{width:96px;height:96px}
+  .enemy-name{font-size:13.5px}
+  .hpbar{width:min(150px,34vw)}
+  .intent{font-size:14px;padding:4px 10px}
+  .turn-banner{font-size:16px;padding:7px 16px;max-width:92vw;white-space:normal;text-align:center}
+  .hand-row{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-items:center;gap:6px 10px;margin-top:2px}
+  .hand{grid-column:1/-1;grid-row:1;min-height:calc(var(--cardh) + 8px);padding-top:16px}
+  .hand-row>div:first-child{grid-row:2;display:flex;align-items:center;gap:8px}
+  .hand-row>div:last-child{grid-row:2}
+  :root{--cardw:100px;--cardh:148px}
+  .hand .card{margin:0 -20px;padding:18px 7px 8px}
+  .card-name{font-size:12px;min-height:28px}
+  .card-art{font-size:27px}
+  .card-type{font-size:9px;margin:2px 0 4px}
+  .card-text{font-size:10.5px;line-height:1.25}
+  .card-cost{width:34px;height:34px;font-size:17px}
+  .card.selected{transform:translateY(-22px) scale(1.07)!important}
+  .energy-orb{width:62px;height:62px;font-size:22px;flex:0 0 auto}
+  .piles{margin-top:0;flex-wrap:wrap}
+  .pile{padding:8px 10px;font-size:13px}
+  .endturn{width:min(170px,42vw);height:62px;font-size:18px}
+  .hint{font-size:12.5px}
+  .map-board{min-height:500px}
+  .node{width:44px;height:44px}
+  .panel h2{font-size:30px}
+  .choices,.shop-grid{width:100%}
+  .choice{flex:1 1 100%;max-width:none;padding:16px}
+  .shop-item{flex:1 1 42%}
+  .stats-grid{grid-template-columns:repeat(2,auto);gap:12px 28px}
+  .sheet{padding:20px 16px}
+  .toast{max-width:92vw;white-space:normal;text-align:center}
+}
